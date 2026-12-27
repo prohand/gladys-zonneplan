@@ -9,6 +9,8 @@
 // choose their wording with `pick`.
 // -----------------------------------------------------------------------------
 
+import { dateFormatter } from './dateFormatter.js';
+
 /** The languages of the Gladys interface, English first: it is the fallback. */
 export const LANGUAGES = ['en', 'fr', 'de', 'es'];
 
@@ -39,7 +41,7 @@ export const ZONNEPLAN_TIME_ZONE = 'Europe/Amsterdam';
 
 /** `HH:mm` of an instant, on the Zonneplan clock. */
 export function formatTime(instant) {
-  return new Intl.DateTimeFormat('en-GB', {
+  return dateFormatter('en-GB', {
     timeZone: ZONNEPLAN_TIME_ZONE,
     hour: '2-digit',
     minute: '2-digit',
@@ -50,7 +52,7 @@ export function formatTime(instant) {
 /** `YYYY-MM-DD` of an instant, on the Zonneplan clock. */
 export function formatDate(instant) {
   // en-CA prints ISO dates.
-  return new Intl.DateTimeFormat('en-CA', {
+  return dateFormatter('en-CA', {
     timeZone: ZONNEPLAN_TIME_ZONE,
     year: 'numeric',
     month: '2-digit',
